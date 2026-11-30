@@ -1617,7 +1617,7 @@ button {
 #usage { scroll-margin-top: 90px; }
 
 .interface-section { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 48px; }
-.interface-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 28px; }
+.interface-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 24px; }
 .interface-links .button, .interface-links .text-link { margin: 0; }
 .interface-links a { gap: 6px; white-space: nowrap; }
 .interface-links .button { padding: 12px 8px; }
@@ -1922,7 +1922,6 @@ a[href]:not(.wordmark):not(.skip-link):not(.logo):not(.site-header nav a)::after
 .usage-tabs button:hover { background: #f4f7f3; }
 .usage-tabs button:focus-visible,
 .interface-code pre:focus-visible { outline-offset: -4px; }
-.interface-section p.usage-note:not(.eyebrow) { font-size: 14px !important; }
 .interface-code pre { block-size: 32rem; padding-top: 16px; overflow: auto; }
 
 .interface-code-actions {

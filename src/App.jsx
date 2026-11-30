@@ -168,8 +168,6 @@ export function App() {
         <section id="usage" className="package-callout interface-section">
           <div className="interface-heading">
             <p className="eyebrow">Usage</p><h2>Using SocialJev</h2>
-            <p>{usage.description}</p>
-            {usage.note && <p className="usage-note">{usage.note}</p>}
             <div className="interface-links">
               <a className="button primary resource-icon-link" href="/docs/"><span aria-hidden="true">▤</span>Documentation</a>
               <a className="text-link resource-icon-link" href={modelUrl}><span aria-hidden="true">🤗</span>Models</a>
@@ -177,6 +175,7 @@ export function App() {
                 <img src="/github.svg" width="20" height="20" alt="" /> GitHub
               </a>
             </div>
+            <p>{usage.description}</p>
           </div>
           <div className="interface-code">
             <div className="usage-toolbar">

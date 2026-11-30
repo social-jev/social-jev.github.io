@@ -27,8 +27,7 @@ print(evaluation.scores["accuracy"])`,
   },
   {
     label: "Compute",
-    description: "Run inference on a rented GPU using the same Request and QueryResult interface. This example uses Modal.",
-    note: "Requires the package’s compute integration and a configured Modal account.",
+    description: "Run SocialJev inference on a rented GPU with Modal.",
     code: `from social_jev import Query, Request, SocialJev
 from social_jev.integrations import Modal
 
@@ -48,7 +47,7 @@ with Modal(gpu="H100!"):
   },
   {
     label: "Optimize",
-    description: "Use labelled examples to search for better wording for your query and options without changing the model weights.",
+    description: "Use labelled examples to find better wording for your query and answer options.",
     code: `# Reuse the Query from Evaluate.
 # trainset and valset contain labelled rows like examples.
 from social_jev import SocialJev
@@ -67,7 +66,7 @@ print(optimization.query)`,
   },
   {
     label: "Train",
-    description: "Fine-tune a SocialJev checkpoint on labelled requests when inference and query optimization fall short.",
+    description: "Fine-tune a SocialJev checkpoint on your labelled requests.",
     code: `from pathlib import Path
 
 from social_jev import SocialJev
