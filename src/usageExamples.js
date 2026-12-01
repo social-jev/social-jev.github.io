@@ -31,19 +31,23 @@ print(evaluation.scores["accuracy"])`,
     code: `from social_jev import Query, Request, SocialJev
 from social_jev.integrations import Modal
 
-request = Request(
-    state="The council expanded the bus network.",
-    queries=[Query(
-        text="Which policy area does this concern?",
-        options=["Transport", "Education", "Healthcare"],
-    )],
-)
-
-with Modal(gpu="H100!"):
+@Modal()
+def classify():
     model = SocialJev.from_pretrained(
         "social-jev/social-jev-0.6B-preview", backend="vllm"
     )
-    print(model.query(request)[0][0].choice)`,
+    request = Request(
+        state="The council expanded the bus network.",
+        queries=[Query(
+            text="Which policy area does this concern?",
+            options=["Transport", "Education", "Healthcare"],
+        )],
+    )
+    return model.query(request)[0][0].choice
+
+
+if __name__ == "__main__":
+    print(classify())`,
   },
   {
     label: "Optimize",
