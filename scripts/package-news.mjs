@@ -1,14 +1,17 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { activeNews } from "../src/news.js";
 
 const { tag, title, published } = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH)).client_payload;
 const path = process.argv[2];
 const previous = JSON.parse(await readFile(path));
-const topic = "social-jev " + tag;
-const items = previous.filter(item => item.topic !== topic);
+if (previous.some(item => Date.parse(item.date) > Date.parse(published))) process.exit(0);
+
 const headline = title.trim();
-if (headline && headline.replace(/^social-?jev\s*/i, "").replace(/^v/, "") !== tag.slice(1)) {
-  items.push({ topic, date: published, headline,
-    url: "https://github.com/social-jev/social-jev/releases/tag/" + encodeURIComponent(tag) });
-}
-await writeFile(path, JSON.stringify(activeNews(items), null, 2) + "\n");
+const versionOnly = headline.replace(/^social-?jev\s*/i, "").replace(/^v/, "") === tag.slice(1);
+// Keep the publication date even for silent releases so retries cannot revive old news.
+const latest = {
+  topic: "social-jev " + tag,
+  date: published,
+  headline: versionOnly ? "" : headline,
+  url: "https://github.com/social-jev/social-jev/releases/tag/" + encodeURIComponent(tag),
+};
+await writeFile(path, JSON.stringify([latest], null, 2) + "\n");
