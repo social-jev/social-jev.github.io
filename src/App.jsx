@@ -1,3 +1,4 @@
+import { NewsTicker } from "./NewsTicker.jsx";
 import { useEffect, useRef, useState } from "react";
 import { HighlightedPython, UsageCode } from "./UsageCode.jsx";
 import { usageExamples } from "./usageExamples.js";
@@ -116,6 +117,7 @@ export function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <NewsTicker />
       <header className="site-header">
         <div className="brand-lockup">
           <a className="wordmark" href="#">

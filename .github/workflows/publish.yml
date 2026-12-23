@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   repository_dispatch:
-    types: [package-docs]
+    types: [package-docs, package-news]
   workflow_dispatch:
     inputs:
       docs_version:
@@ -53,12 +53,13 @@ jobs:
           npm ci
           npm run build
           npm test
-          rsync -a --delete --exclude docs/ --exclude .git/ dist/client/ ../published/
+          rsync -a --delete --exclude package-news.json --exclude docs/ --exclude .git/ dist/client/ ../published/
+          test -f ../published/package-news.json || cp dist/client/package-news.json ../published/
           if [[ ! -f ../published/docs/versions.json ]]; then
             cp dist/client/docs/index.html ../published/docs/index.html
           fi
       - name: Build missing package releases
-        if: github.event_name == 'repository_dispatch'
+        if: github.event.action == 'package-docs'
         run: |
           bash website/scripts/build-release-docs.sh "$GITHUB_WORKSPACE/package" "$GITHUB_WORKSPACE/published"
           node website/scripts/update-doc-versions.mjs "$GITHUB_WORKSPACE/published/docs"
@@ -71,6 +72,13 @@ jobs:
             "$GITHUB_WORKSPACE/package" \
             "$GITHUB_WORKSPACE/published" \
             "$DOCS_VERSION"
+      - name: Update package news
+        if: github.event.action == 'package-news'
+        run: |
+          if [ ! -f published/package-news.json ]; then
+            echo '[]' > published/package-news.json
+          fi
+          node website/scripts/package-news.mjs published/package-news.json
       - name: Check for publishing changes
         id: changes
         working-directory: published
