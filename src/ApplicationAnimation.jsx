@@ -18,7 +18,7 @@ export function ApplicationAnimation() {
         <div className="request-options"><h4>Options</h4><ul>{example.options.map(option=><li key={option}>{option}</li>)}</ul></div>
       </div>
       <div className={`request-model ${phase===1?'scoring':''}`}><span aria-hidden="true">→</span><div>SocialJev</div><span aria-hidden="true">→</span></div>
-      <div className="result-box"><h3>Result</h3>
+      <div className="result-box"><h3>QueryResult</h3>
         <div className="result-probabilities">{example.options.map((option,i)=><div className="result-probability" key={option}>
           <div><span>{option}</span><strong>{phase===2?`${probabilities[i]}%`:'—'}</strong></div>
           <div className="result-track"><i className={i===0?'winning':''} style={{width:phase===2?`${probabilities[i]}%`:'0%'}} /></div>

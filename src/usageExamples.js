@@ -12,22 +12,26 @@ query = Query(
 export const usageExamples = [
   {
     label: "Inference",
-    description: "A typed request specifies the state, query, and candidate answers. Each query returns a QueryResult with the selected answer and its candidate probabilities.",
+    description: "Submit a passage and one or more queries, each with its own candidate answers. SocialJev returns a probability distribution over the answers for each query.",
   },
   {
     label: "Evaluate",
-    description: "Compare SocialJev’s predictions with your human labels to see how well it works on your task.",
+    description: "Evaluate classification performance on annotated datasets using built-in or custom metrics.",
     code: setup + `
+from social_jev.metrics import accuracy, brier_loss
+
 examples = [
     {"state": "We should add more bus routes.", "label": 0},
     {"state": "The city should cancel the plan.", "label": 1},
 ]
-evaluation = model.evaluate(queries=query, data=examples)
-print(evaluation.scores["accuracy"])`,
+evaluation = model.evaluate(
+    queries=query, data=examples, metrics=[accuracy, brier_loss]
+)
+print(evaluation.scores)`,
   },
   {
     label: "Compute",
-    description: "Run SocialJev inference on a rented GPU with Modal.",
+    description: "Run inference, evaluation, query optimization and training on rented GPUs through Modal, Vast.ai or Hugging Face Jobs.",
     code: `from social_jev import Query, Request, SocialJev
 from social_jev.integrations import Modal
 
@@ -43,7 +47,10 @@ def classify():
             options=["Transport", "Education", "Healthcare"],
         )],
     )
-    return model.query(request)[0][0].choice
+    try:
+        return model.query(request)[0][0].choice
+    finally:
+        model.stop()
 
 
 if __name__ == "__main__":
@@ -51,14 +58,16 @@ if __name__ == "__main__":
   },
   {
     label: "Optimize",
-    description: "Use labelled examples to find better wording for your query and answer options.",
-    code: `# Reuse the Query from Evaluate.
-# trainset and valset contain labelled rows like examples.
-from social_jev import SocialJev
-
-model = SocialJev.from_pretrained(
-    "social-jev/social-jev-0.6B-preview"
-)
+    description: "Automatically refine the wording of classification queries and candidate answers using annotated examples.",
+    code: setup + `
+trainset = [
+    {"state": "We need more bus routes.", "label": 0},
+    {"state": "Cancel the bus expansion.", "label": 1},
+]
+valset = [
+    {"state": "Extra buses would help commuters.", "label": 0},
+    {"state": "More buses would waste money.", "label": 1},
+]
 optimization = model.optimize(
     query=query,
     trainset=trainset,
@@ -70,7 +79,7 @@ print(optimization.query)`,
   },
   {
     label: "Train",
-    description: "Fine-tune a SocialJev checkpoint on your labelled requests.",
+    description: "Fine-tune the decision head or the entire model on task-specific training data.",
     code: `from pathlib import Path
 
 from social_jev import SocialJev
@@ -78,10 +87,12 @@ from social_jev.training import TrainConfig
 
 # train_samples and val_samples contain labelled Sample objects.
 SocialJev.train(
-    repo="social-jev/social-jev-0.6B-preview",
+    model="social-jev/social-jev-0.6B-preview",
     trainset=lambda: iter(train_samples),
     valset=lambda: iter(val_samples),
-    config=TrainConfig(steps=100),
+    config=TrainConfig(
+        steps=100, backbone_lr=1e-5, head_lr=1e-3,
+    ),
     final_save_to=Path("fine-tuned-socialjev"),
 )`,
   },

@@ -240,15 +240,10 @@ export function App() {
 
         <section id="roadmap" className="limitations-section" aria-labelledby="roadmap-title">
           <h2 id="roadmap-title">Limitations and roadmap</h2>
-          <p>SocialJev is an early release. These are its current limits and the work planned to address them.</p>
           <ol className="roadmap-prose">
             <li><strong>Domain specificity.</strong> SocialJev is currently trained on a limited amount of data covering four types of social science-related NLP tasks. We would therefore not be surprised if it performed noticeably worse on very different tasks or data. We are expanding training to include more tasks and datasets of interest to social science researchers. If you notice a domain where the model does not yet perform well, consider sending us an email at <a href="mailto:dgoettlich@ethz.ch">dgoettlich@ethz.ch</a> or <a href="https://github.com/social-jev/social-jev/issues/new">opening an issue on GitHub</a>, ideally with a minimal reproducible example.</li>
             <li><strong>Classification and extraction.</strong> SocialJev currently chooses between options supplied with the request. We are working on training it to extract features directly from the text as well.</li>
             <li><strong>Multimodality.</strong> SocialJev can currently only read text. We are working on a multimodal version.</li>
-            <li><strong>Compute provider integrations.</strong> We plan to integrate GPU providers so that researchers can launch inference jobs without handling GPU rental and setup separately.</li>
-            <li><strong>Fine-tuning.</strong> A simple training interface is planned so that researchers can fine-tune SocialJev on their own labelled data if its performance out of the box and query optimization (see item 7) do not suffice.</li>
-            <li><strong>Evaluation.</strong> We will provide a simple interface for evaluating SocialJev against researchers’ own labels.</li>
-            <li><strong>Query optimization.</strong> We also plan to provide tools for optimising queries using your own examples.</li>
           </ol>
         </section>
       </main>

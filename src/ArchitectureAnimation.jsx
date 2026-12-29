@@ -32,7 +32,7 @@ export function ArchitectureAnimation() {
         {options.map(option=><g key={option.name}><path d={`M${option.x} 683V707`} className="cutaway-arrow" /><rect x={option.x-28} y="710" width="56" height="36" rx="3" className="score-cell" /><text x={option.x} y="735" className="score-label">{option.score}</text><path d={`M${option.x} 746V771`} className="cutaway-arrow" /></g>)}
         <g className={step===3?'cutaway-active':''}><rect x="222" y="774" width="337" height="36" rx="3" className="decision-head" /><text x="390" y="798" className="head-label">softmax</text></g>
         {options.map(option=><g key={option.name}><path d={`M${option.x} 810V830`} className="cutaway-arrow" /><text x={option.x} y="856" className="probability-label">{option.percent}%</text><rect x={option.x-20} y={944-option.percent} width="40" height={option.percent} rx="2" className={step===4?'probability-column current':'probability-column'} /><text x={option.x} y="970" className="candidate-label">{option.name}</text></g>)}
-        <path d="M230 944H550" className="cutaway-bracket" /><path d="M320 986V1014" className="cutaway-arrow" /><rect x="248" y="1018" width="144" height="48" rx="5" className="closed-model-box" /><text x="320" y="1049" className="closed-model-label">Result</text>
+        <path d="M230 944H550" className="cutaway-bracket" /><path d="M320 986V1014" className="cutaway-arrow" /><rect x="224" y="1018" width="192" height="48" rx="5" className="closed-model-box" /><text x="320" y="1049" className="closed-model-label">QueryResult</text>
       </svg>
     </div>
   </figure>;
