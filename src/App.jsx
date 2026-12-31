@@ -1,5 +1,7 @@
+import { NewsTicker } from "./NewsTicker.jsx";
 import { useEffect, useRef, useState } from "react";
-import { UsageCode } from "./UsageCode.jsx";
+import { HighlightedPython } from "./UsageCode.jsx";
+import { usageExamples } from "./usageExamples.js";
 import { ApplicationAnimation } from "./ApplicationAnimation.jsx";
 import { EvaluationExamples } from "./EvaluationExamples.jsx";
 import { ParetoChart } from "./ResearchCharts.jsx";
@@ -48,6 +50,8 @@ function Chapter({ id, number, title, children, description, link, detail }) {
 export function App() {
   const [active, setActive] = useState("applications");
   const codeRef = useRef(null);
+  const [usageIndex, setUsageIndex] = useState(0);
+  const usage = usageExamples[usageIndex];
   const [copyStatus, setCopyStatus] = useState("Copy");
   const [emailCopyStatus, setEmailCopyStatus] = useState("");
   const [citationCopyStatus, setCitationCopyStatus] = useState("Cite");
@@ -68,6 +72,24 @@ export function App() {
       setEmailCopyStatus("Select the address to copy");
     }
     window.setTimeout(() => setEmailCopyStatus(""), 2000);
+  }
+  function selectUsage(index) {
+    setUsageIndex(index);
+    setCopyStatus("Copy");
+  }
+  function navigateUsage(event) {
+    const last = usageExamples.length - 1;
+    const destinations = {
+      ArrowLeft: usageIndex === 0 ? last : usageIndex - 1,
+      ArrowRight: usageIndex === last ? 0 : usageIndex + 1,
+      Home: 0,
+      End: last,
+    };
+    const next = destinations[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectUsage(next);
+    event.currentTarget.querySelectorAll("button")[next].focus();
   }
   async function copyCode() {
     try {
@@ -95,6 +117,7 @@ export function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <NewsTicker />
       <header className="site-header">
         <div className="brand-lockup">
           <a className="wordmark" href="#">
@@ -147,7 +170,6 @@ export function App() {
         <section id="usage" className="package-callout interface-section">
           <div className="interface-heading">
             <p className="eyebrow">Usage</p><h2>Using SocialJev</h2>
-            <p>A typed request specifies the state, query, and candidate answers. Each query returns a Result with the selected answer and its candidate probabilities.</p>
             <div className="interface-links">
               <a className="button primary resource-icon-link" href="/docs/"><span aria-hidden="true">▤</span>Documentation</a>
               <a className="text-link resource-icon-link" href={modelUrl}><span aria-hidden="true">🤗</span>Models</a>
@@ -155,10 +177,24 @@ export function App() {
                 <img src="/github.svg" width="20" height="20" alt="" /> GitHub
               </a>
             </div>
+            <p>{usage.description}</p>
           </div>
           <div className="interface-code">
-            <div className="interface-code-label"><span className="code-language"><i aria-hidden="true" />Python <span aria-hidden="true">/</span> core interface</span><button className="copy-code-button" onClick={copyCode} aria-label="Copy Python code"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1" /><path d="M3 11H2V2h8v1" /></svg><span aria-live="polite">{copyStatus}</span></button></div>
-            <pre><code ref={codeRef}><UsageCode /></code></pre>
+            <div className="usage-toolbar">
+            <div className="usage-tabs" role="tablist" aria-label="Python examples" onKeyDown={navigateUsage}>
+              {usageExamples.map(({ label }, index) => (
+                <button key={label} type="button" role="tab" id={`usage-tab-${index}`}
+                  aria-selected={index === usageIndex} aria-controls="usage-example"
+                  tabIndex={index === usageIndex ? 0 : -1} onClick={() => selectUsage(index)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="interface-code-actions"><button className="copy-code-button" onClick={copyCode} aria-label="Copy Python code"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1" /><path d="M3 11H2V2h8v1" /></svg><span aria-live="polite">{copyStatus}</span></button></div>
+            </div>
+            <div id="usage-example" role="tabpanel" aria-labelledby={`usage-tab-${usageIndex}`}>
+            <pre tabIndex={0} aria-label={`${usage.label} Python example`}><code ref={codeRef}>{<HighlightedPython code={usage.code} />}</code></pre>
+            </div>
           </div>
         </section>
         <Chapter
@@ -182,6 +218,19 @@ export function App() {
           }}
         >
           <MixtureTreemap />
+          <section id="contribute" aria-labelledby="contribute-title">
+            <h3 id="contribute-title">Contributing data</h3>
+            <div>
+              <p>We would like to encourage you to consider contributing labelled data you have used to fine-tune SocialJev for your domain. By incorporating these datasets into future training runs, we hope to improve out-of-the-box performance for other researchers working on similar problems.</p>
+              <p>We especially welcome contributions covering tasks, languages and domains currently underrepresented in our training data.</p>
+              <div className="contribution-links">
+                <a className="button primary resource-icon-link" href="/docs/"><span aria-hidden="true">▤</span>Documentation</a>
+                <a className="text-link github-link" href={`${packageUrl}/blob/main/examples/contribute.py`}>
+                  <img src="/github.svg" width="20" height="20" alt="" /> Python example
+                </a>
+              </div>
+            </div>
+          </section>
         </Chapter>
         <Chapter
           id="architecture"
@@ -204,15 +253,10 @@ export function App() {
 
         <section id="roadmap" className="limitations-section" aria-labelledby="roadmap-title">
           <h2 id="roadmap-title">Limitations and roadmap</h2>
-          <p>SocialJev is an early release. These are its current limits and the work planned to address them.</p>
           <ol className="roadmap-prose">
-            <li><strong>Domain specificity.</strong> SocialJev is currently trained on a limited amount of data covering four types of social science-related NLP tasks. We would therefore not be surprised if it performed noticeably worse on very different tasks or data. We are expanding training to include more tasks and datasets of interest to social science researchers. If you notice a domain where the model does not yet perform well, consider sending us an email at <a href="mailto:dgoettlich@ethz.ch">dgoettlich@ethz.ch</a> or <a href="https://github.com/social-jev/social-jev/issues/new">opening an issue on GitHub</a>, ideally with a minimal reproducible example.</li>
+            <li><strong>Domain specificity.</strong> SocialJev is currently trained on a limited amount of data covering four types of social science-related NLP tasks. We would therefore not be surprised if it performed noticeably worse on very different tasks or data. If SocialJev performs poorly in your domain, consider <a href="mailto:dgoettlich@ethz.ch">emailing us</a> or <a href="https://github.com/social-jev/social-jev/issues/new">opening an issue on GitHub</a>, ideally with a minimal reproducible example. If you fine-tune SocialJev, we also encourage you to <a href="#contribute">contribute the labelled data you used</a> so that future versions can perform better in your domain out of the box.</li>
             <li><strong>Classification and extraction.</strong> SocialJev currently chooses between options supplied with the request. We are working on training it to extract features directly from the text as well.</li>
             <li><strong>Multimodality.</strong> SocialJev can currently only read text. We are working on a multimodal version.</li>
-            <li><strong>Compute provider integrations.</strong> We plan to integrate GPU providers so that researchers can launch inference jobs without handling GPU rental and setup separately.</li>
-            <li><strong>Fine-tuning.</strong> A simple training interface is planned so that researchers can fine-tune SocialJev on their own labelled data if its performance out of the box and query optimization (see item 7) do not suffice.</li>
-            <li><strong>Evaluation.</strong> We will provide a simple interface for evaluating SocialJev against researchers’ own labels.</li>
-            <li><strong>Query optimization.</strong> We also plan to provide tools for optimising queries using your own examples.</li>
           </ol>
         </section>
       </main>
