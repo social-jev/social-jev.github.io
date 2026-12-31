@@ -50,7 +50,7 @@ evaluation = model.evaluate(
 print(evaluation.scores)`,
   },
   {
-    label: "Compute",
+    label: "Remote",
     description: "Run inference, evaluation, query optimization and training on rented GPUs through Modal, Vast.ai or Hugging Face Jobs.",
     code: `from social_jev import Query, Request, SocialJev
 from social_jev.integrations import Modal
