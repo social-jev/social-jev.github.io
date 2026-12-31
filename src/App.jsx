@@ -221,7 +221,7 @@ export function App() {
           <section id="contribute" aria-labelledby="contribute-title">
             <h3 id="contribute-title">Contributing data</h3>
             <div>
-              <p>We would particularly like to encourage you to consider contributing labelled data you have used to fine-tune SocialJev for your domain. By incorporating these datasets into future training runs, we hope to improve out-of-the-box performance for other researchers working on similar problems.</p>
+              <p>We would like to encourage you to consider contributing labelled data you have used to fine-tune SocialJev for your domain. By incorporating these datasets into future training runs, we hope to improve out-of-the-box performance for other researchers working on similar problems.</p>
               <p>We especially welcome contributions covering tasks, languages and domains currently underrepresented in our training data.</p>
               <div className="contribution-links">
                 <a className="button primary resource-icon-link" href="/docs/"><span aria-hidden="true">▤</span>Documentation</a>
@@ -254,7 +254,7 @@ export function App() {
         <section id="roadmap" className="limitations-section" aria-labelledby="roadmap-title">
           <h2 id="roadmap-title">Limitations and roadmap</h2>
           <ol className="roadmap-prose">
-            <li><strong>Domain specificity.</strong> SocialJev is currently trained on a limited amount of data covering four types of social science-related NLP tasks. We would therefore not be surprised if it performed noticeably worse on very different tasks or data. If SocialJev performs poorly in your domain, consider <a href="mailto:dgoettlich@ethz.ch">emailing us</a> or <a href="https://github.com/social-jev/social-jev/issues/new">opening an issue on GitHub</a>, ideally with a minimal reproducible example. You can also <a href="#contribute">contribute labelled data</a> to help future versions of SocialJev perform better in your domain out of the box.</li>
+            <li><strong>Domain specificity.</strong> SocialJev is currently trained on a limited amount of data covering four types of social science-related NLP tasks. We would therefore not be surprised if it performed noticeably worse on very different tasks or data. If SocialJev performs poorly in your domain, consider <a href="mailto:dgoettlich@ethz.ch">emailing us</a> or <a href="https://github.com/social-jev/social-jev/issues/new">opening an issue on GitHub</a>, ideally with a minimal reproducible example. If you fine-tune SocialJev, we also encourage you to <a href="#contribute">contribute the labelled data you used</a> so that future versions can perform better in your domain out of the box.</li>
             <li><strong>Classification and extraction.</strong> SocialJev currently chooses between options supplied with the request. We are working on training it to extract features directly from the text as well.</li>
             <li><strong>Multimodality.</strong> SocialJev can currently only read text. We are working on a multimodal version.</li>
           </ol>
