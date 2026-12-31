@@ -1964,5 +1964,6 @@ a[href]:not(.wordmark):not(.skip-link):not(.logo):not(.site-header nav a)::after
 }
 #contribute h3 { margin: 0; font: 400 30px/1.2 "Newsreader", Georgia, serif; }
 #contribute p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
+#contribute p + p { margin-top: 16px; }
 .contribution-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 20px; }
 .contribution-links a { font-size: 16px; }

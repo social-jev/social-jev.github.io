@@ -221,7 +221,8 @@ export function App() {
           <section id="contribute" aria-labelledby="contribute-title">
             <h3 id="contribute-title">Contributing data</h3>
             <div>
-              <p>We welcome contributions of labelled datasets from the community, particularly those covering tasks, languages and domains currently underrepresented in our training data. Contributions are reviewed for inclusion in future versions of SocialJev.</p>
+              <p>We would particularly like to encourage you to consider contributing labelled data you have used to fine-tune SocialJev for your domain. By incorporating these datasets into future training runs, we hope to improve out-of-the-box performance for other researchers working on similar problems.</p>
+              <p>We especially welcome contributions covering tasks, languages and domains currently underrepresented in our training data.</p>
               <div className="contribution-links">
                 <a className="button primary resource-icon-link" href="/docs/"><span aria-hidden="true">▤</span>Documentation</a>
                 <a className="text-link github-link" href={`${packageUrl}/blob/main/examples/contribute.py`}>
