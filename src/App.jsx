@@ -1,6 +1,6 @@
 import { NewsTicker } from "./NewsTicker.jsx";
 import { useEffect, useRef, useState } from "react";
-import { HighlightedPython, UsageCode } from "./UsageCode.jsx";
+import { HighlightedPython } from "./UsageCode.jsx";
 import { usageExamples } from "./usageExamples.js";
 import { ApplicationAnimation } from "./ApplicationAnimation.jsx";
 import { EvaluationExamples } from "./EvaluationExamples.jsx";
@@ -193,7 +193,7 @@ export function App() {
             <div className="interface-code-actions"><button className="copy-code-button" onClick={copyCode} aria-label="Copy Python code"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1" /><path d="M3 11H2V2h8v1" /></svg><span aria-live="polite">{copyStatus}</span></button></div>
             </div>
             <div id="usage-example" role="tabpanel" aria-labelledby={`usage-tab-${usageIndex}`}>
-            <pre tabIndex={0} aria-label={`${usage.label} Python example`}><code ref={codeRef}>{usage.code ? <HighlightedPython code={usage.code} /> : <UsageCode />}</code></pre>
+            <pre tabIndex={0} aria-label={`${usage.label} Python example`}><code ref={codeRef}>{<HighlightedPython code={usage.code} />}</code></pre>
             </div>
           </div>
         </section>
